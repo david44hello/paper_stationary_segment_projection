@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Two Extra Generators Let Zonotopes Beat Stationary-Segment Projections in Normalized Covariance Determinant Linearly with Dimension"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-27
+doi: "10.5281/zenodo.25690861"
+repository-code: "https://github.com/david44hello/paper_stationary_segment_projection"

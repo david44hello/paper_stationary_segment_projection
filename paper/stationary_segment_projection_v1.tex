@@ -1,0 +1,973 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Two Extra Generators Let Zonotopes Beat Stationary-Segment Projections in Normalized Covariance Determinant Linearly with Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathcal I}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Stationary-segment projection reversals]{Two Extra Generators Let Zonotopes Beat Stationary-Segment Projections in Normalized Covariance Determinant Linearly with Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23, 52A40; Secondary 52B11, 60D05}
+\keywords{isotropic constant, slicing conjecture, stationary segment, zonotopes, convex bodies, covariance determinant}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25690862}{December 27, 2026, 15:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/NBVRK.RJQBH}{mathpreprints.org/NBVRK.RJQBH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For an $n$-dimensional convex body $K$ write
+$\mathcal{I}(K)=12^n\det\operatorname{Cov}(U_K)/|K|^2$, where $U_K$ is the uniform law.
+Suppose $K$ is origin-symmetric and stationary for $\mathcal{I}$ under
+changes of the length of a segment summand. Compare $\mathcal{I}(K)$ to
+$\mathcal{I}(B)$ for the quotient $B$ along the segment.
+We determine the order of the infimum of volume fractions remaining
+after segment deletion for which a nonprism can satisfy
+$\mathcal{I}(K)\ge\mathcal{I}(B)$. It is $n^{-1/2}$, with asymptotic lower and
+upper constants $2.064$ and $4.38$. A perturbed cube gives strict
+reversal even at a strict global maximum over the segment length.
+The supremum of the ratio $\mathcal{I}(K)/\mathcal{I}(B)$ has order $n$.
+Zonotopes with only two more generators than the dimension already
+achieve this order, and one extra generator cannot give strict reversal at a stationary
+length of a generator.
+We also give a covariance derivative estimate for symmetric sections
+that retains the variance of a quadratic form within the section.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/NBVRK.RJQBH}{mathpreprints.org/NBVRK.RJQBH} and \href{https://github.com/david44hello/paper_stationary_segment_projection/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 15:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25690862}{doi:10.5281/zenodo.25690862} (latest \href{https://doi.org/10.5281/zenodo.25690861}{25690861}) \textperiodcentered{} \href{https://github.com/david44hello/paper_stationary_segment_projection/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_stationary_segment_projection/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Two scales for projection}
+
+\begin{itemize}
+\item The volume fraction left by deleting a stationary segment
+can be of order $1/\sqrt n$ before comparison with the quotient
+fails. Both directions of this estimate hold with explicit
+asymptotic constants.
+\item The loss in the logarithm of the normalized determinant on
+passing to the quotient can be as large as $\log n+O(1)$, even
+for a linear image of the $(n+2)$-cube. This is the sharp order and
+the coefficient of $\log n$ is one.
+\end{itemize}
+
+If $K$ is a convex body in dimension $n\ge1$, let $|K|$ be its
+volume and $U_K$ its uniform probability law. Write
+\[
+ \I(K)=12^n\det\Cov(U_K)/|K|^2=(\sqrt{12}\,L_K)^{2n}
+\]
+where $L_K$ is the isotropic constant. Volumes and covariance
+determinants are intrinsic to the affine hull. Thus $\I$ is
+affine invariant, multiplicative on products and equal to one
+on parallelepipeds.
+
+Let $n\ge3$, let $V=-V$ be a compact convex set in $\R^n$ and let
+$w\ne0$. For $b>0$ write
+\[
+ K_b=V+[-bw,bw],\qquad B=P_{w^\perp}V,\qquad q=|V|/|K_b| .
+\]
+Here $P_{w^\perp}$ is orthogonal projection. Require $K_b$ to have
+interior, and use ambient $n$-volume for $V$. A length $b>0$ is
+\emph{stationary} if $\frac{d}{db}\I(K_b)=0$ with $V,w$ fixed, and
+a \emph{global length maximum} is a global maximizer of
+$b\mapsto\I(K_b)$ over $b>0$ with $V,w$ fixed (exceeding the values
+at $b=0$ and in the $b\to\infty$ limit when $V$ is full-dimensional).
+The quotient $B$ changes only by linear isomorphism under an
+invertible change of coordinates of the problem. At a prism along
+$w$, meaning a product with a parallel interval up to a shear,
+$\I(K_b)=\I(B)$. Exclude these prisms when defining $d_n$ as the
+infimum of $q$ at stationary lengths with $\I(K_b)\ge\I(B)$.
+We take one as the infimum of any empty class of fractions here or below.
+A generator $g$ of a zonotope contributes the segment $[-g,g]$. We call the strict inequality
+$\I(K_b)>\I(B)$ a reversal.
+
+\begin{theorem}\label{th:threshold}
+Let $s_0$ be the unique root of $2s=-\log(1-s)$ in $(0,1)$. Then
+\[
+ 2.064<2s_0/\sqrt{.596}\le
+ \liminf_{n\to\infty}\sqrt n\,d_n\le
+ \limsup_{n\to\infty}\sqrt n\,d_n<4.38 .
+\]
+The upper bound holds even when the infimum is restricted to strict
+reversals at unique global maxima over the length parameter.
+\end{theorem}
+
+\begin{theorem}\label{th:loss}
+At every stationary length $\I(K_b)/\I(B)\le Cn$ with an absolute constant $C$.
+For all sufficiently large $n$ there are zonotopes $K_b$ with $n+2$
+generators, one of which is $bw$, at a unique global length maximum,
+such that
+\[
+       \I(K_b)\longrightarrow1,\qquad \I(K_b)/\I(B)\sim n/e^2 .
+\]
+There is also a strict reversal at a strict global length maximum
+on a three-dimensional zonotope with five generators. In any dimension
+$n\ge3$ a zonotope with at most $n+1$ generators cannot exhibit a
+strict reversal at a stationary length of one of those generators.
+\end{theorem}
+
+For global length maxima the length varies with $V$ and $w$ fixed.
+The examples have full-dimensional $V$ and the maximum exceeds the
+values at zero and at the infinite-length limit. No joint local
+maximum over generator lists is asserted. The sharp symmetric
+slicing conjecture asks for $\I(K)\le1$ for all $K=-K$
+\cite[Conjecture 1]{FMS}. Neither comparison settles this conjecture.
+
+In the stationary-segment method of \cite{Segments}, the sharp
+slicing inequality for a class of zonotopes follows by selecting
+a generator with small $q$ at a global maximizer and passing to
+the quotient. There the sufficient threshold is $5/(n+5)$.
+Here we study the range and
+limits of this step for general symmetric bodies. The example for
+Theorem~\ref{th:threshold} uses a diagonal projection of a cube
+and a quadratic change to the half-lengths. The upper bound on
+loss in Theorem~\ref{th:loss} uses a hyperplane projection volume
+estimate from \cite{Projection}. The uniform law of $B$ differs
+in general from the projection of the uniform law of $K_b$.
+
+\section{Covariance along a family of sections}\label{sec:sections}
+
+We use the quadratic variance bound of \cite[Theorem 1.1]{Variance}.
+For every even isotropic log-concave random vector $X$ and every
+real symmetric matrix $M$ it gives
+\[
+                   \Var(X^\top M X)\le 5.49\tr M^2 .
+\]
+All traces are unnormalized. The next proposition bounds the rate
+of change of the covariance using the part of this estimate left
+after accounting for variance within a section.
+
+\begin{proposition}\label{prop:drift}
+Let $h\ge1$ and let $B_t=-B_t$ be convex bodies in $\R^h$ on an
+open interval of parameters, with
+\[
+        (1-\lambda)B_s+\lambda B_t\subset B_{(1-\lambda)s+\lambda t}
+        \qquad (0\le\lambda\le1).
+\]
+Put $\ell(t)=\log |B_t|$, $C_t=\Cov U_{B_t}$. Fix $t$ where $\ell$
+has a second-order expansion
+$\ell(t+u)=\ell(t)+\ell' u+\frac12\ell'' u^2+o(u^2)$ and $C_t$ is
+differentiable. Write
+$H=C_t^{-1/2}C'_t C_t^{-1/2}$ and take $X$ uniform on $C_t^{-1/2}B_t$.
+For every real symmetric $h\times h$ matrix $M$,
+\begin{equation}\label{eq:drift}
+ \Var(X^\top M X)+\frac{4(\tr M)^2}{h}
+ +\frac{\big(\tr(MH)-2\ell'\tr M/h\big)^2}{-\ell''-(\ell')^2/h}
+ \le 5.49\tr M^2 .
+\end{equation}
+If the denominator is zero, the numerator vanishes and we assign
+the fraction value zero.
+\end{proposition}
+
+These hypotheses on $t$ hold almost everywhere.
+Brunn--Minkowski gives concavity of $\ell$. Support functions
+are concave in the parameter, uniformly bounded on compact
+subintervals by the bounds in the coordinate directions.
+They are therefore locally Lipschitz uniformly in the unit direction.
+Local positive inradii follow by interpolation with a fixed section.
+Containment in small dilates in both directions now gives local
+Lipschitz continuity of volume, polynomial moments and covariance.
+
+\begin{proof}
+Make a fixed linear change so that $C_t=I$, whence $C'_t=H$.
+For any real $a$, put $r=1+ay$ and $D_y=r B_{t+y/r}$ on a small
+closed interval around zero. The same inclusion holds for the
+$D_y$. In fact, if $y=(1-\lambda)y_0+\lambda y_1$, the weights
+in the original inclusion are $(1-\lambda)r_0/r$ and $\lambda r_1/r$,
+where $r_i=1+ay_i$. We have
+\[
+ \log|D_y|=\log|D_0|+(ha+\ell')y-\tfrac12 c y^2+o(y^2),
+ \qquad c=ha^2+2a\ell'-\ell''\ge0 ,
+\]
+with the sign by concavity. The mean of $x^\top M x$ on $D_y$
+has derivative $d=2a\tr M+\tr(MH)$ at zero.
+
+Fix $L>0$. For each sufficiently large integer $N$ give
+$(y,x_1,\ldots,x_N)$ density proportional to
+\[
+ e^{-N(ha+\ell')y}\mathbf1_{\{|y|\le L/\sqrt N\}}
+                     \prod_{i=1}^N\mathbf1_{\{x_i\in D_y\}} .
+\]
+The inclusion gives log-concavity. By marginalization the law of
+the $N$ blocks $x_i$ is log-concave, and it is even by symmetry of
+the sections. Its covariance has $N$ identical diagonal blocks
+$A_N\to I$ and zero off-diagonal blocks by conditional independence
+and centering. Apply quadratic variance after whitening to the sum
+of the $N$ quadratic forms. Dividing by $N$ and conditioning gives
+\[
+ \E\Var(x_1^\top M x_1\mid y)
+   +N\Var\big(\E[x_1^\top M x_1\mid y]\big)
+   \le 5.49\tr(M A_N M A_N).
+\]
+The density of $\sqrt N y$ on $[-L,L]$ converges uniformly to the
+normalized restriction of $e^{-c u^2/2}$ by the expansion of
+$\log|D_y|$ and cancellation of the linear term. The first term
+on the left converges to $\Var(X^\top M X)$ by continuity.
+The second converges to $d^2$ times the variance of the restricted
+law by the first-order expansion with uniform scaled error. Let
+$L\to\infty$. The resulting second term is $d^2/c$ for $c>0$.
+For $c=0$ the restricted variance is $L^2/3$, forcing $d=0$.
+
+Finally put $z=a+\ell'/h$, $k=-\ell''-(\ell')^2/h\ge0$.
+Then $c=hz^2+k$ and $d=2z\tr M+\tr(MH)-2\ell'\tr M/h$.
+The supremum of $d^2/c$ over $z$ with $c>0$ is the sum of the
+last two terms on the left of \eqref{eq:drift}, by Cauchy--Schwarz
+with equality, allowing $|z|\to\infty$. When $k=0$, first use
+$z=0$ to force the constant term of $d$ to vanish.
+\end{proof}
+
+\section{A lower bound for the stationary threshold}\label{sec:lower}
+
+We apply Proposition~\ref{prop:drift} to the superlevel sets of
+a concave function. The key is to retain the variance within each
+level and to compare it with the corresponding variance at a
+slightly higher level. This gives a second bound on the derivative
+of the same conditional mean.
+
+\begin{proposition}\label{prop:weighted}
+Let $X$ be uniform with identity covariance on an origin-symmetric
+convex body in $\R^h$. Uniformly for such bodies and for even
+nonnegative concave functions $f$ there with $\E f(X)=1$,
+\[
+ h-\E[f(X)|X|^2]\le(\sqrt{.596}+o(1))\sqrt h
+                \qquad (h\to\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+For $0\le t<M=f(0)$ let $B_t$ be the closure of the interior points
+of the body where $f\ge t$. These bodies satisfy the interpolation
+inclusion of Proposition~\ref{prop:drift}. Write
+\[
+ S(t)=\Pr(f(X)\ge t)=|B_t|/|B_0|,\quad V=-\log S,\quad
+ G(t)=\int_t^M S(u)\,du,\quad r=G/S .
+\]
+The survival $S$ is log-concave by Brunn--Minkowski, positive on
+$[0,M)$ and continuous at zero by positivity of $f$ in the interior.
+We have $G(0)=S(0)=1$ and $r\le1$ by $S(t+u)\le S(t)S(u)$,
+extending $S$ by zero past $M$.
+
+Put $p=V'_+$, $x=1-rp$. We have $0<x\le1$, since for $p>0$ the
+tangent bound gives $rp\le 1-\exp(-(M-t)p)$. Thus $x$ is bounded
+away from zero on compact interior intervals. Write $\dot g=r g'$
+for ordinary derivatives with this multiplier. Almost everywhere,
+\begin{equation}\label{eq:survdrift}
+ r'=-x,\qquad \dot x=x(1-x)-r^2 V'' .
+\end{equation}
+Here $V''$ is the almost-everywhere derivative of $p$.
+The singular part of the derivative measure of $x$ is nonpositive
+since $p$ is nondecreasing and $r$ is locally absolutely continuous.
+
+\paragraph{The two derivative bounds.}
+Fix $L>0$. On the initial interval where $V\le L$, the conditional
+covariance $C_t=\Cov U_{B_t}$ satisfies
+\[
+ \|C_t-I\|_{\mathrm{F}}\le c_L:=\sqrt{5.49(e^L-1)} .
+\]
+Indeed pair $\mathbf1_{B_t}/S(t)-1$ with quadratic forms and use
+Cauchy--Schwarz and the quadratic variance bound on the original
+law. Expanding at identity gives
+\[
+ 5.49\tr C_t^2-4(\tr C_t)^2/h
+ \le 1.49h+2.98c_L\sqrt h+5.49c_L^2=:b^2-1 .
+\]
+Use the fixed random variable $Y=(|X|^2-h)/b$ with $b>0$ and set
+\[
+ m(t)=\E[Y\mid X\in B_t],\qquad
+ y(t)=\Var(Y\mid X\in B_t).
+\]
+Both moments are locally Lipschitz on $(0,M)$ and continuous at
+zero. In the coordinates whitened at $t$ take the test matrix
+$C_t$ in \eqref{eq:drift}. The quadratic is the original squared
+norm, so the variance term is $b^2y$, and
+$\tr(C_t H)=\tr C'_t=bm'$ in that formula.
+Since $\ell'=-p$, we get $0<y<1$ and
+\[
+ \left(m'+\frac{2p\tr C_t}{hb}\right)^2\le(1-y)V'' .
+\]
+Indeed the variance is positive on every full-dimensional section
+and the bound $y\le1-1/b^2$ extends by continuity. Put
+\[
+ v=r\left(-m'-\frac{2p\tr C_t}{hb}\right)_+ .
+\]
+By \eqref{eq:survdrift},
+\begin{equation}\label{eq:costone}
+                 v^2\le (1-y)\big[x(1-x)-\dot x\big].
+\end{equation}
+
+For $t<u<M$ let $w=S(u)/S(t)$. Decomposing variance on $B_t$
+between $B_u$ and its complement gives
+\[
+       (1-w)(y(t)-w y(u))\ge w(m(u)-m(t))^2,\qquad y(t)\ge w y(u).
+\]
+This holds also if $w=1$. Divide the first inequality by $(u-t)^2$
+and let $u\downarrow t$ at differentiability points. It follows that
+$(m')^2\le p(py-y')$, and the second inequality gives $y'\le py$.
+Since $v\le r|m'|$, we have
+\begin{equation}\label{eq:costtwo}
+                  v^2\le(1-x)\big[(1-x)y-\dot y\big].
+\end{equation}
+
+\paragraph{Combining the bounds.}
+For $D=x+y+3xy$ set $F=\sqrt{2xy/D}$.
+We claim $F-\dot F\ge v$ almost everywhere.
+At $x=1$ this holds since $v=0$, $\dot x,\dot y\le0$ and $F$
+is increasing in both variables. For $x<1$ the left side is
+at least $A+Bv^2$ by \eqref{eq:costone}--\eqref{eq:costtwo}, where
+\[
+ A=F-(1-x)(xF_x+yF_y),\qquad B=F_x/(1-y)+F_y/(1-x).
+\]
+Both are positive. Using $F_x=Fy/(2xD)$ and $F_y=Fx/(2yD)$ gives
+\[
+ 4AB=\frac{2[(1+x)(x+y)+6xy]}{D^3}
+           \left(\frac{x^2}{1-x}+\frac{y^2}{1-y}\right).
+\]
+Write $s=x+y$, $u=2xy/s$, $z=|x-y|/s$. The two squares and
+their reciprocal denominators are ordered alike, so the
+parenthesis is at least
+\[
+ (x^2+y^2)/(1-s/2)\ge s^2(1+z^2)/(2(1-u)).
+\]
+Since $x\ge u/(1+z)\ge u(1-z)$, it suffices for $4AB\ge1$ that
+\[
+ (1+4u-uz)(1+z^2)\ge(1-u)(1+1.5u)^3 .
+\]
+The left side equals $1+4u+(z^2-uz)+uz^2(4-z)$ and is therefore
+at least $1+4u-u^2/4$, since $uz^2(4-z)\ge0$ (as $0\le z\le1$)
+and $z^2-uz\ge-u^2/4$.
+This lower bound minus the right side is
+$u(.5-2.5u+3.375u^2+3.375u^3)>0$, since the quadratic part
+in parentheses has negative discriminant. This proves the claim.
+
+On compact interior intervals the singular part of the derivative
+of $F$ is nonpositive. Indeed $x$ is a sum of an absolutely
+continuous function and a nonincreasing function. By monotonicity
+in $x$ and local Lipschitz continuity of $F$ on the range, its
+positive variation on any subinterval is bounded by a constant
+times the variations there of the absolutely continuous summand
+and of $y$. Hence $-d(GF)\ge S v\,dt$ as measures. By exhaustion,
+\[
+               \int_{\{V\le L\}} S v\le F(1,1)=\sqrt{2/5}.
+\]
+
+\paragraph{Integration.}
+By layer integration $-\E[fY]=-\int_0^M S m$. Let $T$ denote
+the right endpoint of the initial interval. On any compact
+interior subinterval $[\delta,\tau]\subset(0,T)$, writing
+$m(t)-m(\delta)=\int_\delta^t m'(u)\,du$ and applying Fubini
+gives
+\[
+ -\int_\delta^\tau S(t)\big(m(t)-m(\delta)\big)\,dt
+ =\int_\delta^\tau\left(\int_u^\tau S(t)\,dt\right)(-m'(u))\,du
+ \le\int_\delta^\tau G(u)(-m'(u))_+\,du,
+\]
+since the truncated tail $\int_u^\tau S(t)\,dt$ is bounded above
+by $G(u)$, avoiding any endpoint term of unknown sign. Letting
+$\delta\downarrow0$ and $\tau\uparrow T$ with $m(0)=0$ yields
+\[
+ -\int_0^T S m\le\int_0^T G(-m')_+
+     \le \sqrt{2/5}+\frac{2(1+c_L/\sqrt h)}{b}.
+\]
+The second inequality uses $Gp\le S$ and $\tr C_t\le h+c_L\sqrt h$.
+On the remaining interval $|S m|\le\sqrt S$ by Cauchy--Schwarz,
+since $\E Y^2=y(0)\le1$. If $T<M$ then $S(T)=e^{-L}$, so
+\[
+ \int_T^M\sqrt{S(t)}\,dt
+ \le e^{-L/2}\int_0^M\sqrt{S(t)}\,dt\le2e^{-L/2}
+\]
+by submultiplicativity and $\sqrt{S(t)}\le S(t/2)$.
+Multiplying by $b/\sqrt h$, letting $h$ tend to infinity at fixed
+$L$ and then sending $L$ to infinity gives the result since
+$1.49\cdot2/5=.596$.
+\end{proof}
+
+\subsection*{Application to stationary chords}
+
+Consider any sequence $K=V+[-be,be]$ in dimensions $n\to\infty$,
+stationary in $b>0$, with $\I(K)\ge\I(B)$ for the projection $B$
+along $e$, excluding prisms along $e$. We show
+\begin{equation}\label{eq:lower}
+ \liminf \sqrt n\,D\ge 2s_0/\sqrt{.596}>2.064,\qquad
+ D=\frac{|V|}{|K|},\qquad 2s_0=-\log(1-s_0),\quad 0<s_0<1 .
+\end{equation}
+It suffices to consider subsequences with bounded $\sqrt n\,D$.
+The hypotheses persist under invertible linear maps since the length
+parameter changes by a fixed factor and the projections are isomorphic
+as quotients. Normalize $\Cov U_K=I$ with $e$ the vertical unit
+vector, absorbing any positive scale of $e$ into $b$.
+Set $h=n-1$ and let $U$ denote expectation for $X$ uniform on $B$.
+Write $m\pm r$ for the vertical endpoints and put
+\[
+ p=Ur,\quad R=r/p,\quad u=p^2/3,\quad s=U(Rm^2),\quad
+ z=U(R-1)^2,\quad w=U(R-1)^3 .
+\]
+Here $r\pm m$ are concave, $r$ even and $m$ odd. If $z=0$, the
+constant half-length forces $m$ affine on the interior, giving a
+prism by closure. Thus $z>0$. Since $|K|=2p|B|$ and $R\ge b/p=1-D$,
+we have $D>0$ and $R=1+D(f-1)$ with $f$ even nonnegative concave
+of mean one. Its log-concave survival $S(t)=U\{f\ge t\}$ satisfies
+$S(x+y)\le S(x)S(y)$ for nonnegative arguments. Integrating on
+the quadrant and iterating on the octant gives $Uf^2\le2$,
+$Uf^3\le6$. In particular $z\le D^2$ and $-Dz\le w\le 5D^3$.
+
+Write $C=UXX^\top$, $H=C-I_h$, $J=I_h-C^{-1}$. The vertical variance
+and stationarity give
+\[
+       1-s=u(1+3z+w),\qquad \tr H=3-3u(1+z)-Um^2 .
+\]
+Indeed changing $b$ adds a constant to all half-lengths. Differentiate
+the log determinant of the unnormalized second moment minus $(n+2)$
+times log volume. At identity covariance this gives
+$U(|X|^2+m^2+r^2)=n+2$. Since $U RXX^\top=I_h$, for
+$Y=C^{-1/2}X$ we have $J=U(1-R)YY^\top$. Pairing with $J$ and
+applying quadratic variance on the uniform base gives
+$\tr J^2\le 5.49z$ by Cauchy--Schwarz. In particular all eigenvalues
+of $J$ are $O(D)$. From $C=(I_h-J)^{-1}$ the scalar Taylor bounds
+give
+\[
+ \tr H-\log\det C\le (1/2+O(D))\tr J^2,\qquad
+ \tr H-\tr J=O(z).
+\]
+Since $\I(K)/\I(B)=1/(u\det C)\ge1$, this yields
+$\tr H+\log u\le (2.745+o(1))z$.
+
+On the other hand put $A=3(2z+w)/(1+3z+w)=O(D^2)$. Using
+$Um^2\le s/(1-D)$ gives
+\[
+ \tr H+\log u\ge A-\log(1+3z+w)
+              +\big(3-1/(1-D)-A\big)s+\log(1-s).
+\]
+The first difference has derivative $(2-w)/(1+3z+w)^2$ in $w$,
+so at $w\ge-Dz$ it is at least $(3-o(1))z$ uniformly.
+For any fixed $0<\epsilon<s_0$, the remaining terms have
+nonnegative sum on $[0,s_0-\epsilon]$ for all large $n$, by
+concavity in $s$ and the defining root. This contradicts the
+upper bound as $z>0$. Thus $\liminf s\ge s_0$.
+
+Finally apply Proposition~\ref{prop:weighted} to $Y$ with $f$
+transported by the same change of coordinates. We obtain
+\[
+ 2s-O(D)\le\tr H=\tr J+O(z)
+      =D(h-U f|Y|^2)+O(z)\le D(\sqrt{.596}+o(1))\sqrt h+O(z).
+\]
+This gives \eqref{eq:lower}. For the decimal, $s_0>.7968$
+follows from $e^{1.5936}>1/.2032$ by the Taylor sum through
+degree twelve. Squaring then gives the strict bound. Taking feasible fractions
+within $1/n$ of each infimum proves the lower bound in
+Theorem~\ref{th:threshold}.
+
+\section{A change to diagonal chords of a cube}\label{sec:upper}
+
+We prove the upper bound in Theorem~\ref{th:threshold}. We will use
+the same base coordinates for two purposes. The change in the
+squared radius controls the horizontal covariance and the odd chord
+midpoint provides variance in the last coordinate.
+
+Let $\mathbf1=(1,\ldots,1)$ and write $y=x+(z/n)\mathbf1$,
+$x\perp\mathbf1$. Work in product coordinates $(x,z)$ with
+$w$ the unit vector in the last coordinate. The image of the
+cube $[-1,1]^n$ has base $B_0$ of gauge
+$p=(\max_i x_i-\min_i x_i)/2$, midpoint
+$m=-n(\max_i x_i+\min_i x_i)/2$ and half-length $C=n(1-p)$.
+This follows by intersecting the intervals for $z$ imposed by
+the coordinates of $y$. Define
+\[
+ Z=\frac{3|x|^2-n}{\sqrt{4n/5}},\qquad W=C-2Z,\qquad
+ B=\{x\in B_0: W\ge0\}.
+\]
+Use chords $[m-W,m+W]$ over $B$ to define $V$. Both $C\pm m$
+are concave and $Z$ is even and convex. Thus $V$ is an
+origin-symmetric convex body. Write $U$ for expectation on $B$ under
+the uniform law and put $P_n=UW$.
+
+Let $0<t\le\sqrt n/P_n$ and $b=\sqrt n/t-P_n$. The half-length
+and midpoint of $K_b$ after vertical scaling by $t/\sqrt n$ are
+\[
+ R=1+t(W-P_n)/\sqrt n,\qquad m_t=tm/\sqrt n.
+\]
+Then $UR=1$ and $q=tP_n/\sqrt n$. Permutation symmetry gives
+zero mixed covariance and scalar horizontal covariance on
+$\mathbf1^\perp$. Indeed the only fixed vector in this subspace
+is zero and a permutation-invariant matrix has constant diagonal
+and constant off-diagonal entries. The horizontal law is weighted
+by $R$ relative to $U$. Volume and vertical variance therefore give
+\begin{equation}\label{eq:ratio-upper}
+ \frac{\I(K_b)}{\I(B)}
+ =\left(1+\frac{t}{\sqrt n}
+        \frac{\Cov_U(W,|x|^2)}{U|x|^2}\right)^{n-1}
+ \left(UR^3+t^2U[3m^2R/n]\right).
+\end{equation}
+We include $t=0$ by continuity, with ratio one.
+
+\subsection*{A joint limit}
+
+Under the uniform law on $B_0$, $p$ has density
+$(n-1)p^{n-2}$ on the unit interval and is independent of the
+point on the boundary obtained by radial projection. Conditional
+on specified indices attaining the maximum and minimum, take
+$\xi$ with entries $1,-1$ in those positions and $n-2$
+independent uniform $[-1,1]$ entries elsewhere. Independently of
+$p$ this gives the required boundary law by subtracting the mean
+$\bar\xi$ of the entries. Indeed the facet is parametrized affinely
+by this box, and cone measure on a single facet is proportional
+to area. Thus
+\[
+ x=p(\xi-\bar\xi\mathbf1),\qquad m=p\sum_i\xi_i,\qquad
+ |x|^2=p^2\left(\sum_i\xi_i^2-n\bar\xi^2\right).
+\]
+The joint statistics of $C,Z,m$ are the same for every choice
+of the two indices. Under this law on $B_0$,
+\[
+              (C,Z,\sqrt{3/n}\,m)\ \Longrightarrow\ (E,G,H)
+\]
+where $E$ is exponential of mean one, $G,H$ are standard normal,
+and all three are independent. Indeed set $p=\exp(-E/(n-1))$ and
+use the vector central limit theorem for
+$(3\xi_i^2-1,\sqrt3\,\xi_i)$ on the free entries. Their variances
+are $4/5$ and one, with covariance zero. The fixed entries,
+the centering correction and the factor $p^2-1$ give errors
+tending to zero in the standardized second coordinate. All fixed
+absolute moments stay bounded, by expansion of even moments of
+centered bounded independent sums and $1-p\le E/(n-1)$.
+Thus polynomial moments converge also after conditioning on
+$C\ge2Z$, since the limiting event $E\ge2G$ has positive
+probability and null boundary.
+
+Put $c=1/\sqrt{2\pi}$ and let $\Phi$ be the standard normal
+distribution function. Define
+\[
+ M=e^2\Phi(-2),\qquad P=1/2+M,\qquad
+ p_*=1+2c/P,\qquad \beta=\frac{2}{\sqrt5}\frac{1-2M(p_*-1)}P .
+\]
+The limiting probability of the restriction is $P$. Conditional
+on it, $G$ has density proportional to the standard normal density
+times $e^{-2G_+}$, so its mean is $-2M/P$ by integration by parts.
+Given $G$ under this restriction, $E-2G$ has mean $1+2(-G)_+$ by
+the exponential residual law. Consequently
+\[
+ P_n\to p_*,\qquad \Cov_U(W,Z)\to(-1+2M(p_*-1))/P,\qquad
+ U(3m^2/n)\to1.
+\]
+Since $3U|x|^2=n+O(\sqrt n)$, \eqref{eq:ratio-upper} tends in
+$C^2$ on compact intervals of $t\ge0$ to
+\begin{equation}\label{eq:lim-upper}
+                         e^{-\beta t}(1+t^2).
+\end{equation}
+In fact the first factor is the $(n-1)$-st power of
+$1+(-\beta+o(1))t/n$. The second is a polynomial of bounded
+degree whose coefficients converge by the same moment calculation.
+
+\subsection*{Global maximum in length}
+
+We have $2.1942<p_*<2.1943$ and $.80122<\beta<.80124$.
+The larger root $t_*$ of $2t/(1+t^2)=\beta$ lies strictly between
+$1.994$ and $1.9955$. It gives the unique global maximum of
+\eqref{eq:lim-upper}, with negative second derivative and value
+at least $5e^{-2\beta}>1$. On the whole interval
+$0\le t\le\sqrt n/P_n$ the first factor of \eqref{eq:ratio-upper}
+is bounded by $e^{-.7t}$ for large $n$, while the second is bounded
+by an absolute constant times $1+t^2$ by the uniform moment bounds
+and $0\le R\le1+W/P_n$. Thus all maximizers stay in a fixed compact
+interval and approach $t_*$. By $C^2$ convergence and strict local
+concavity they consist of a single point $t_n$ for large $n$.
+It is interior, so $b$ is positive and stationary. The ratio exceeds
+one and $\sqrt n\, q=t_nP_n\to t_*p_*<4.38$ as claimed.
+
+For the numerical enclosures one can use
+$.398942280<c<.398942281$ and truncate
+\[
+ \Phi(-2)=1/2-c\sum_{j=0}^\infty
+                  \frac{(-1)^j2^{j+1}}{j!(2j+1)}
+\]
+at $j=24,25$ for lower and upper bounds. For $0<x\le2$ use the
+exponential series through degree 25 with tail at most
+$x^{26}/(26!(1-x/27))$. Substitution gives
+$.16810199<M<.16810201$ and the displayed bounds for $p_*,\beta$.
+In particular $\exp(2\cdot .80124)<4.966$.
+
+\section{How large can the reversal be?}\label{sec:loss}
+
+We compare the uniform laws on a body and on its projection.
+The law obtained by projecting a uniform point of the body
+enters the proof through its density on the projection.
+
+\begin{proposition}\label{prop:loss}
+Let $K=-K$ be an $n$-dimensional convex body, $n\ge2$, with
+$\Cov U_K=I$. For a unit vector $e$ let $B$ be its orthogonal
+projection onto $e^\perp$, and put
+\[
+ p=\frac{|K|}{2|B|},\qquad
+ D=p\left.\frac{d}{dt}\right|_{0+}\log\I(K+[-te,te]).
+\]
+Then
+\begin{equation}\label{eq:loss}
+ \frac{3}{p^2}\exp(-D-3)\le\frac{\I(K)}{\I(B)}
+                   \le\frac{3}{p^2}\exp(1.46-D).
+\end{equation}
+Consequently at stationarity the ratio is at most $C_0 n$ for an
+absolute constant $C_0$, in any affine position.
+\end{proposition}
+
+\begin{proof}
+Take a uniform point $X$ of $B$ and choose one of the two endpoints
+of its chord with equal probabilities. Let $Q$ be the second moment
+matrix of this endpoint law. For $K_t=K+[-te,te]$ write
+$L(t)=\log|K_t|$ and $C(t)=\Cov U_{K_t}$. Integrating the extended
+chords gives
+\[
+ |K_t|=|K|(1+t/p),\qquad C'(0+)=(Q-I)/p,\qquad
+ D=\tr Q-n-2 .
+\]
+The unnormalized moments are polynomials in $t\ge0$ of degree at
+most three. In particular the derivatives used here are continuous
+from the right.
+
+Write $k_0=5.49$. We first show
+\begin{equation}\label{eq:endpoint}
+                         \tr((Q-I)^2)\le k_0 .
+\end{equation}
+The family $K_t$, $t>0$, satisfies the interpolation inclusion
+of Proposition~\ref{prop:drift}, in fact with equality. Put
+$H_t=C(t)^{-1/2}C'(t)C(t)^{-1/2}$.
+Dropping the variance in \eqref{eq:drift} gives for every
+symmetric $N$
+\[
+               (\tr(NH_t))^2\le k_0\tr(N^2)(-L''(t)).
+\]
+Indeed split $\tr(NH_t)$ into $2L'\tr N/n$ and its remainder
+and use Cauchy--Schwarz with weights $(L')^2/n$ and
+$-L''-(L')^2/n$. Since $-L''(t)=(p+t)^{-2}$, let $t$ decrease
+to zero and take $N=Q-I$. This proves \eqref{eq:endpoint}.
+
+Set $C=\Cov U_B$, $H=C-I_{n-1}$, $J=I_{n-1}-C^{-1}$ and
+$a=e^\top Qe-1$. The horizontal block of $Q$ is $C$, so
+\[
+ \tr H=2+D-a,\qquad \tr H^2\le k_0-a^2 .
+\]
+Also $\tr J^2\le k_0$. Indeed let $R$ denote chord half-length
+divided by $p$. It is a nonnegative concave function of mean one
+under uniform expectation $U$ on $B$. Its survival $S$ is
+log-concave, so integration of $S(x+y)\le S(x)S(y)$ on the
+positive quadrant gives $UR^2\le2$. The actual projected law
+has density $R$ relative to $U$, hence $U(RXX^\top)=I_{n-1}$.
+With $Y=C^{-1/2}X$ we have $J=U[(1-R)YY^\top]$. Pair with $J$
+and apply Cauchy--Schwarz and the quadratic variance bound
+\cite[Theorem~1.1]{Variance} on the uniform law of $Y$ to obtain
+$\tr J^2\le\sqrt{k_0\tr J^2}$.
+
+For $x>-1$ one has
+$x-\log(1+x)\le x^2/6+x^2/(3(1+x))$.
+The difference of the right and left sides vanishes at zero and
+has derivative $x^3/(3(1+x)^2)$. Summing on the eigenvalues and
+using $2\tr(HJ)\le(5/4)\tr H^2+(4/5)\tr J^2$ gives
+\begin{align*}
+ \log\det C &\ge \tr H-\tfrac16\tr H^2-\tfrac13\tr(HJ)\\
+ &\ge 2+D-a-\tfrac38(k_0-a^2)-\tfrac2{15}k_0\\
+ &\ge D+\tfrac43-\tfrac{61}{120}k_0>D-1.46 ,
+\end{align*}
+where the quadratic is minimized at $a=4/3$. On the other hand
+$\log\det C\le\tr H\le3+D$ since $a\ge-1$. The exact ratio
+$3/(p^2\det C)$ proves \eqref{eq:loss}.
+
+At stationarity $D=0$. The projection bound of \cite[Theorem~5.1]{Projection}
+(for uniform laws on convex bodies, the final assertion of Theorem~4.1 there already suffices)
+for an isotropic density in codimension one bounds the integral
+over $e^\perp$ of its supremum along each line parallel to $e$
+by an absolute constant times $\sqrt n$. For the uniform law of
+$K$ this integral is $|B|/|K|=1/(2p)$. This proves the asserted
+bound. An invertible linear map rescales the length parameter by
+a positive constant and induces a linear isomorphism on quotients,
+so we can always use the covariance normalization.
+\end{proof}
+
+\section{Length variation with one extra generator}\label{sec:one}
+
+For any full-dimensional origin-symmetric convex body $V$ and
+$w\ne0$ put $K_t=V+[-tw,tw]$. Denote the quotient of $V$ along
+$w$ by $B$. We have
+\begin{equation}\label{eq:endlimit}
+                   \lim_{t\to\infty}\I(K_t)=\I(B).
+\end{equation}
+Indeed make $w$ the last coordinate vector. Scaling this coordinate
+by $1/t$ gives Hausdorff convergence to $B\times[-1,1]$, and
+volumes and moments converge by dominated convergence. Also
+$\I(K_t)$ is rational in $t\ge0$ by the chord integration above.
+
+\begin{proposition}\label{prop:one}
+For a spanning list of at most $n+1$ generators of a zonotope,
+vary one nonzero generator in length. Either the body is a prism
+in that direction for every positive length or there is exactly
+one stationary positive length. In the latter case it gives a
+strict minimum with value below $\I(B)$.
+\end{proposition}
+
+\begin{proof}
+If deletion leaves a transverse hyperplane as the span, the prism
+assertion is clear. Otherwise an invertible linear map puts the
+remaining body in the form $V=[-1,1]^n$. Let $w$ be the direction
+of the added segment and set
+\[
+ s=\frac{t\|w\|_1}{1+t\|w\|_1},\qquad
+ q_i=\frac{|w_i|}{\|w\|_1},\qquad p=(1-s,sq_1,\ldots,sq_n).
+\]
+Thus $p$ lists the absolute maximal minors of the generator matrix
+$A=(tw,I_n)$, indexed by the omitted column and normalized to sum
+to one. Denote elementary symmetric polynomials by $e_j$. Then
+\begin{equation}\label{eq:oneextra}
+ \I(K_t)=\sum_i p_i^2\prod_{j\ne i}(1+2p_j)
+        =1-\sum_{k=3}^{n+1}c_k e_k(p),\qquad c_k=(k-2)2^{k-2}.
+\end{equation}
+Indeed take the endpoint of each fiber of the map from the
+$(n+1)$-cube by $A$ in a fixed oriented kernel direction. When
+all minors are nonzero, the $n+1$ visible facets tile the image
+up to null sets, since each such endpoint belongs to a unique
+visible facet except on the images of lower faces. Their volume
+proportions are $p_i$. On facet $i$ only the omitted coordinate
+is fixed at one sign, with the others independent uniforms.
+The image is centered, so
+$3\Cov U_{K_t}=A\operatorname{diag}(1+2p_i)A^\top$.
+Cauchy--Binet and the tile volume sum give the first identity,
+also for zero minors by continuity. For the second use
+$2p_i^2=p_i(1+2p_i)-p_i$ and $\sum p_i=1$. In particular a planar
+zonotope with three generators whose absolute pair determinants
+are $a,b,c$ has
+\begin{equation}\label{eq:threeplanar}
+                 \I=1-\frac{2abc}{(a+b+c)^3}.
+\end{equation}
+
+If at most one $q_i$ is positive we have a prism. Otherwise set
+$D(s)=1-\I(K_t)$ and use $e_{n+1}(q)=0$. Then
+\[
+ D(s)=\sum_{k=3}^{n+1}c_k
+      \left[s^k e_k(q)+(1-s)s^{k-1} e_{k-1}(q)\right].
+\]
+The coefficient of $s^2$ is $2e_2(q)>0$ and
+$D'(1)=\sum_k c_k(k e_k(q)-e_{k-1}(q))<0$.
+Indeed $k e_k(q)$ sums each product of $k-1$ distinct entries
+times the sum of all remaining entries. This gives
+$k e_k(q)\le e_{k-1}(q)$, strictly when $e_{k-1}(q)>0$.
+For $4\le k\le n+1$ the coefficient of $s^k$ is
+\[
+ c_k\big[(3+2/(k-2))e_k(q)-e_{k-1}(q)\big]\le0
+\]
+since $3+2/(k-2)\le k$. Thus $D'(s)/s^2$ is strictly decreasing
+for $s>0$, with the term of order $1/s$ positive and the cubic
+of $D$ contributing a constant. It vanishes exactly once on
+$(0,1)$. The conclusion follows from \eqref{eq:endlimit} since
+$s$ increases strictly with $t$.
+\end{proof}
+
+\section{Products and a single extra segment}\label{sec:products}
+
+We finish Theorem~\ref{th:loss}. We will keep the length derivative
+of one planar factor positive while spreading the added direction
+across a large number of factors.
+
+Let $V$ be a full-dimensional symmetric polytope. Put
+$H=3\Cov U_V$. Define $A$ by $|K_b|/|V|=1+Ab$ and $D$ as the
+right derivative at zero of $|V|^{-1}\int_{K_b}3xx^\top\,dx$.
+Then
+\[
+ 3\Cov U_{K_b}=\frac{H+bD+b^2(3+Ab)ww^\top}{1+Ab}.
+\]
+Indeed take $w$ as the last coordinate vector and integrate along
+chords with endpoints $m\pm r$. Replacing $r$ by $r+b$ gives
+terms of degree greater than one only in the vertical square.
+Expansion of $2(r+b)^3$ there gives the coefficients shown.
+Transform back by congruence. Put
+\[
+ s=Ab/(1+Ab),\quad G=H^{-1/2}(D/A)H^{-1/2}-I,
+ \quad z=H^{-1/2}w/A .
+\]
+Writing $\operatorname{adj}$ for the adjugate, we have
+\begin{equation}\label{eq:poly}
+ F(s):=\frac{\I(K_b)}{\I(V)}
+ =(1-s)^2\det(I+sG)+s^2(3-2s)z^\top\operatorname{adj}(I+sG)z .
+\end{equation}
+This follows by the rank-one determinant identity. In particular
+$F(1)=\I(B)/\I(V)$ by \eqref{eq:endlimit}. Put
+$\delta=F'(0)=\tr G-2$.
+
+For a product $V=\prod_i V_i$ and $w=(w_i)$ with nonzero
+components in all factors, apply subscripts to these quantities.
+Then
+\begin{equation}\label{eq:blocks}
+ A=\sum_i A_i,\qquad G=\bigoplus_i p_i G_i,\qquad
+ z=(p_i z_i)_i,\qquad p_i=A_i/A .
+\end{equation}
+In fact the right derivative at zero of a volume integral with
+continuous integrand is the sum of the integrals over the facets,
+each times $|w^\top\nu|$ for the corresponding unit outer normal.
+This follows by integrating the two added strips along each line
+and using the projected area element on each facet. Facets of the
+product are facets in one factor times the other factors.
+Centering gives zero off-diagonal blocks in $D$ and the diagonal
+blocks are $D_i+(A-A_i)H_i$. This proves \eqref{eq:blocks}.
+Positive scaling of each $w_i$ changes $A_i$ proportionally and
+leaves $G_i,z_i$ unchanged. Thus we can prescribe the positive
+weights $p_i$ of sum one.
+
+\subsection*{Two extra generators and large ratio}
+
+Take one planar block with generators $(1,0),(0,1)$ and
+$(\epsilon,\epsilon)$, $0<\epsilon\le1/4$, in direction $(1,0)$,
+and $m$ intervals $[-1,1]$ with direction one. Since the interval
+factors have $A_i=1$ while the planar block has
+$A_\epsilon=(1+\epsilon)/(1+2\epsilon)$, multiplying the planar
+direction by $(1+2\epsilon)/(1+\epsilon)$ while keeping the
+interval directions at one gives equal weights $1/(m+1)$ without
+changing $G_\epsilon,z_\epsilon,\delta_\epsilon$. The interval
+parameters are $G_i=2$, $z_i=1$. For the planar block
+$G_\epsilon,z_\epsilon$ stay bounded as $\epsilon\to0$ by the
+facet formula, convergence of covariance to a nonsingular matrix
+and $A_\epsilon=(1+\epsilon)/(1+2\epsilon)$. Computing the
+isolated planar derivative in the original direction $(1,0)$, by
+\eqref{eq:threeplanar} the value with added length parameter
+$b$ on the planar block alone is
+\[
+ 1-\frac{2(1+b)^2\epsilon^2}{((1+b)(1+\epsilon)+\epsilon)^3}.
+\]
+Hence
+\[
+ \I(V)=1-\frac{2\epsilon^2}{(1+2\epsilon)^3},\qquad
+ \delta_\epsilon=\frac{2\epsilon^2(1-\epsilon)}
+ {(1+2\epsilon)^3(1+\epsilon)\I(V)}>0 .
+\]
+Take any sequence $0<\epsilon=\epsilon_m\le1/4$ tending to zero as
+$m\to\infty$. In \eqref{eq:poly} the determinant is
+\[
+ (1+2s/(m+1))^m\det(I+sG_\epsilon/(m+1)),
+\]
+and the adjugate quadratic form divided by this determinant is
+\[
+ \frac{1}{(m+1)^2}\left[
+ \frac{m}{1+2s/(m+1)}+
+ z_\epsilon^\top(I+sG_\epsilon/(m+1))^{-1}z_\epsilon\right].
+\]
+Thus $F\to e^{2s}(1-s)^2$ in $C^2[0,1]$ and $mF(1)\to e^2$.
+The limit has a unique maximum at zero, with second derivative
+$-2$ there. Since $F'(0)=\delta_\epsilon/(m+1)>0$, for large $m$
+there is a unique interior global maximum. Indeed all maxima lie
+in a fixed neighborhood of zero where $F$ is strictly concave.
+Now $n=m+2$, the body has $n+2$ generators, its value tends to
+one, and its ratio to the quotient is asymptotic to $n/e^2$.
+
+\subsection*{A fixed volume fraction}
+
+A related construction shows that linear growth of the ratio
+does not require the fraction remaining after deletion to tend to
+one. Repeat a fixed block with $\delta>0$ in $m$ factors of equal
+weight. With $G,z$ now denoting the single block parameters,
+\[
+ F_m(s)=\det(I+sG/m)^m
+ \left[(1-s)^2+\frac{s^2(3-2s)}{m}z^\top(I+sG/m)^{-1}z\right].
+\]
+This converges in $C^2[0,1]$ to $e^{(2+\delta)s}(1-s)^2$ by Taylor
+expansion of the logarithmic determinant. Its unique maximum is
+at $s_*=\delta/(2+\delta)$, has negative second derivative there
+and exceeds one. As above, for large $m$ there is a unique maximizing
+length, and the fraction remaining tends to $2/(2+\delta)$.
+Since $mF_m(1)\to e^{2+\delta}|z|^2$, the ratio to the quotient
+at this length is asymptotic to $4m/(e^2(2+\delta)^2|z|^2)$.
+For example use the planar block with generators
+$(1,0),(0,1),(1/3,1)$ in direction $(1,0)$. By \eqref{eq:threeplanar}
+its value at $b$ is $1-2(1+b)^2/(3(2(1+b)+1/3)^3)$.
+Thus $A=6/7$, $\delta=12/325$ and the limiting fraction is $325/331$.
+
+\subsection*{Five generators in dimension three}
+
+Take a planar block with generators $(1,0),(0,1),(x,y)$, where
+$x=1/2$ and $y=5/2$, times one interval $[-1,1]$.
+Use direction $w=(1,2/3,2/11)$. For $J(s)=\I(K_b)$ in
+\eqref{eq:poly}, the coefficients in ascending order are
+\[
+ \frac{123}{128},\quad\frac{803}{38528},\quad
+ -\frac{5035591}{11596928},\quad\frac{134934063}{498667904},\quad
+ \frac{4611410309}{32834164804},\quad\frac{19102512}{8208541201}.
+\]
+To check them, scale the first and third planar generators by
+$a,c$ and write $U$ for the resulting two-row generator matrix.
+With $l=(cx,acy,a)$ and $P=\sum_i l_i$ the area is $4P$
+and $PH=U\operatorname{diag}(P+2l_i)U^\top$ by the calculation
+of \eqref{eq:oneextra}. At $a=c=1$ apply
+\[
+ (1-kx/y)\partial_a+(k/y)\partial_c,\qquad k=2/3,
+\]
+to $P$ and $PH$, then divide by $P$ to get the planar $A,D$.
+Indeed $(1,k)=(1-kx/y)(1,0)+(k/y)(x,y)$ and the two summands
+have scalar products of the same weak sign with each edge normal.
+Use the facet derivative formula and \eqref{eq:blocks}. In
+\eqref{eq:poly} one may replace $I+sG$ by $H+s(D/A-H)$ and $z$
+by $w/A$, dividing the result by $\det H$ before multiplying
+by $\I(V)$ to get $J$.
+
+At $s=3/125$ direct substitution gives $J'(s)>.00047$,
+$J(s)-J(0)>.00025$ and $J(s)-J(1)>.00026$. Hence there is a
+strict interior maximum to the right of this point. There are
+at most two positive zeros of $J'$ by the coefficient signs and
+Descartes' rule, and $J'(0)>0$. Thus there is only one interior
+maximum and it is global. Its fraction remaining after deletion
+is less than $.976$. Together with Propositions~\ref{prop:one}
+and \ref{prop:loss}, this completes Theorem~\ref{th:loss}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406} (2024).
+\bibitem{Variance}
+D.~Goel,
+\emph{The Sharp Slicing Conjecture for Symmetric Convex Bodies and
+Its Entropy Form Stand or Fall Together, Equality Cases Included},
+version~2, \href{https://doi.org/10.5281/zenodo.25677927}{doi:10.5281/zenodo.25677927} (2026).
+\bibitem{Projection}
+D.~Goel,
+\emph{Rotated Cubes Attain Sharp Rates for Entropy Deficit Loss Under
+Projection and Entropy Gain Under Subgaussian Noise},
+\href{https://doi.org/10.5281/zenodo.25681778}{doi:10.5281/zenodo.25681778} (2026).
+\bibitem{Segments}
+D.~Goel,
+\emph{Zonotopes with Up to Five Extra Generators Never Exceed the
+Cube's Isotropic Constant, with Equality Only for Parallelepipeds},
+\href{https://doi.org/10.5281/zenodo.25688163}{doi:10.5281/zenodo.25688163} (2026).
+\end{thebibliography}
+
+\end{document}
