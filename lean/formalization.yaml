@@ -1,0 +1,142 @@
+version: v0.4
+project:
+  name: "Stationary segment projection and the normalized covariance determinant"
+  description: >-
+    Let I denote the normalized covariance determinant. For an origin-symmetric convex
+    body K in dimension n, let B be its orthogonal projection along a segment summand.
+    For n ≥ 3, let dₙ be the infimum of the volume fraction left after deleting the
+    segment, taken over nonprisms with I(K) ≥ I(B) at positive stationary lengths.
+    Set dₙ = 1 if this class is empty. Theorem 1.1 gives
+    2.064 < liminf √n dₙ ≤ limsup √n dₙ < 4.38.
+    Theorem 1.2 gives the uniform bound I(K)/I(B) = O(n) at positive stationary
+    lengths. Zonotopes with n+2 generators attain ratios asymptotic to n/e² at
+    unique global length maxima. Propositions 2.1, 3.1 and 5.1 prove estimates
+    for section covariance, weighted second moments and the
+    endpoint derivative. These five statements use Goel's 5.49 variance bound.
+    Theorem 1.2 also uses Goel's projection volume bound. Proposition 6.1,
+    the one-extra-generator dichotomy, needs neither result.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.PR]
+  msc2020: [52A23, 52A40, 52B11, 60D05]
+sources:
+- title: "Two Extra Generators Let Zonotopes Beat Stationary-Segment Projections in Normalized Covariance Determinant Linearly with Dimension"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25690861"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25690861
+  relationship: formalizes
+  note: "Version 1, December 27, 2026, DOI 10.5281/zenodo.25690862."
+- title: "The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25677927"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25677927
+  relationship: other
+  note: "Version 2, Theorem 1.1. The 5.49 quadratic variance inequality is the hypothesis Inputs.QuadraticVariance."
+- title: "Rotated Cubes Attain Sharp Rates for Entropy Deficit Loss Under Projection and Entropy Gain Under Subgaussian Noise"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25681778"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25681778
+  relationship: other
+  note: "Theorem 5.1 in codimension one for uniform laws, also the last assertion of Theorem 4.1, supplies Inputs.ProjectionVolume."
+related_formalizations:
+- id: "https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing"
+  relationship: builds-on
+  note: "Adapted the coordinate, chord and spectral lemmas used here from the companion work on stationary segments."
+- id: "https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7"
+  relationship: builds-on
+  note: "Selected declarations for Berwald's inequality, adapted under Apache-2.0. See NOTICE."
+- id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  relationship: builds-on
+  note: "Selected convexity and integral results, adapted under Apache-2.0. See NOTICE."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Two Extra Generators Let Zonotopes Beat Stationary-Segment Projections in Normalized Covariance Determinant Linearly with Dimension"
+  abstract: >-
+    At a stationary segment length, projection can decrease the normalized
+    covariance determinant of a symmetric convex body. Among stationary nonprisms the infimum of the volume fraction left after
+    deletion with I(K) ≥ I(B) has order 1/√n. The supremum of the
+    reversal ratio has linear order in the dimension. Examples with two extra
+    generators achieve this order. The threshold estimate uses the cited variance bound. The upper estimate
+    on the ratio uses both cited bounds.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Theorems 1.1 and 1.2 and Propositions 2.1, 3.1 and 5.1 take
+    Inputs.QuadraticVariance. Theorem 1.2 also takes Inputs.ProjectionVolume.
+    Proposition 6.1 has no additional hypothesis.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    In Theorems 1.1 and 1.2 and Propositions 5.1 and 6.1 the ambient dimension
+    is h+1. In Propositions 2.1 and 3.1 it is h. The drift
+    estimate uses the original coordinates and an arbitrary symmetric test.
+    The proof of the upper threshold uses a perturbed cube. For all large dimensions,
+    the derivative factorization gives a unique global length maximum. The stationary consequence of Proposition 5.1 is compared as
+    part of Theorem 1.2. See WHAT_TO_READ.md for details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Stationary
+  statements:
+  - source: >-
+      Theorem 1.1, version 1. Use 12ᵈ times the uniform covariance determinant divided by squared volume in each dimension d. For n ≥ 3, let dₙ be the infimum of the ambient volume fractions left after segment deletion over origin-symmetric nonprisms with I(K) ≥ I(B) at stationary positive lengths. Then 2.064 < 2s₀/√0.596 ≤ liminf √n dₙ ≤ limsup √n dₙ < 4.38, where 0 < s₀ < 1 solves 2s₀ = −log(1−s₀). The upper bound holds even for strict reversals at unique global length maxima with full-dimensional bodies left after deletion. Assumes Inputs.QuadraticVariance.
+    lean: Stationary.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2, version 1. In dimension d use I(K) = 12ᵈ det(Cov U_K) / vol(K)². The ratio is I(K)/I(B) with B in dimension n−1. At stationary positive lengths in dimension n ≥ 2 the ratio for an origin-symmetric body to its projection is at most Cn. For all large n there exist zonotopes with n+2 generators at unique global length maxima whose invariants tend to 1 and whose ratios are asymptotic to n/exp(2). In dimension three, five generators give a strict reversal at a unique global length maximum with less than 0.976 of the volume left after deletion. For n ≥ 3, at most n+1 generators preclude strict reversal at a stationary generator length. Assumes Inputs.QuadraticVariance and Inputs.ProjectionVolume.
+    lean: Stationary.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 2.1, version 1. For a family of compact, full-dimensional, origin-symmetric convex bodies of dimension h ≥ 1 satisfying interpolation on an open interval, take a parameter in that interval with a second-order log-volume expansion and differentiable covariance. In the original coordinates, for every real symmetric test matrix M the sum in (2.1) is at most 5.49 tr((MC)²), with C the section covariance. A zero denominator forces a zero numerator. Assumes Inputs.QuadraticVariance.
+    lean: Stationary.proposition_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 3.1, version 1. Uniformly over origin-symmetric convex bodies in dimension h with identity covariance under the uniform law and nonnegative even concave functions f of uniform mean one, the deficit h − E[f(X)|X|²] is at most (√0.596 + o(1))√h. Assumes Inputs.QuadraticVariance.
+    lean: Stationary.proposition_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 5.1, version 1. For origin-symmetric convex bodies with identity covariance under the uniform law in every dimension n ≥ 2 and every unit direction, both bounds (5.1) hold using the right log derivative. For stationary positive lengths, the linear bound in arbitrary coordinates is compared in Theorem 1.2 and also uses the projection input. Assumes Inputs.QuadraticVariance.
+    lean: Stationary.proposition_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 6.1, version 1. For a full-dimensional zonotope with at most n+1 generators, varying a nonzero generator gives prisms at all positive lengths or exactly one positive stationary length, a strict minimum below the quotient value.
+    lean: Stationary.proposition_6_1
+    module: RegistryChallenge
+    status: proved
