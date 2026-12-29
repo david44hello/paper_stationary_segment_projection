@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Stationary.theorem_1_1",
+    "Stationary.theorem_1_2",
+    "Stationary.proposition_2_1",
+    "Stationary.proposition_3_1",
+    "Stationary.proposition_5_1",
+    "Stationary.proposition_6_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
